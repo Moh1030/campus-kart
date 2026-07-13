@@ -1,23 +1,34 @@
-import { X } from "lucide-react";
+import { clsx } from "clsx";
 
-export default function Modal({ isOpen, onClose, title, children }) {
+/**
+ * Modal — Glassmorphic modal with backdrop blur and scale-in animation.
+ * @param {object} props
+ * @param {boolean} props.isOpen
+ * @param {function} props.onClose
+ * @param {React.ReactNode} props.children
+ * @param {string} [props.className]
+ */
+export default function Modal({ isOpen, onClose, children, className = "" }) {
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4">
-      <div className="w-full max-w-lg rounded-2xl bg-white shadow-xl">
-        <div className="flex items-center justify-between border-b px-6 py-4">
-          <h2 className="text-lg font-semibold">{title}</h2>
+    <div
+      className="fixed inset-0 z-[100] flex items-center justify-center"
+      onClick={onClose}
+    >
+      {/* Backdrop */}
+      <div className="absolute inset-0 bg-on-surface/30 backdrop-blur-sm animate-[fadeIn_0.2s_ease]" />
 
-          <button
-            onClick={onClose}
-            className="rounded-lg p-2 transition hover:bg-gray-100"
-          >
-            <X size={18} />
-          </button>
-        </div>
-
-        <div className="p-6">{children}</div>
+      {/* Content */}
+      <div
+        className={clsx(
+          "relative z-10 bg-white rounded-2xl shadow-[var(--shadow-float)] p-[32px] max-w-lg w-full mx-[16px]",
+          "animate-[fadeInUp_0.3s_ease]",
+          className
+        )}
+        onClick={(e) => e.stopPropagation()}
+      >
+        {children}
       </div>
     </div>
   );

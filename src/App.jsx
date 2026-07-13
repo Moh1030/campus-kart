@@ -1,28 +1,26 @@
 import { Routes, Route } from "react-router-dom";
-import Navbar from "./components/navbar/Navbar";
+import Navbar from "./components/layout/Navbar";
+import Footer from "./components/layout/Footer";
 import Home from "./pages/Home";
-import Login from "./pages/Login";
-import Signup from "./pages/Signup";
-import CreateListing from "./pages/CreateListing";
-import Profile from "./pages/Profile";
-import ListingDetail from "./pages/ListingDetails";
-import MyListings from "./pages/MyListings";
-import EditItem from "./pages/EditListing";
+import SearchResults from "./pages/SearchResults";
+import ProductDetail from "./pages/ProductDetail";
+import MyAccount from "./pages/MyAccount";
 
+/**
+ * App — Root component with Navbar, Footer, and page routes.
+ * Routes match the 4 Stitch desktop screens.
+ */
 export default function App() {
   return (
     <>
       <Navbar />
       <Routes>
         <Route path="/" element={<Home />} />
-        <Route path="/login" element={<Login />} />
-        <Route path="/signup" element={<Signup />} />
-        <Route path="/create-listing" element={<CreateListing />} />
-        <Route path="/listing/:id" element={<ListingDetail />} />
-        <Route path="/my-listings" element={<MyListings />} />
-        <Route path="/edit-item/:id" element={<EditItem />} />
-        <Route path="/profile" element={<Profile />} />
+        <Route path="/search" element={<SearchResults />} />
+        <Route path="/product/:id" element={<ProductDetail />} />
+        <Route path="/account" element={<MyAccount />} />
       </Routes>
+      <Footer />
     </>
   );
 }

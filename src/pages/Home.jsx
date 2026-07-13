@@ -1,67 +1,25 @@
-import { useState } from "react";
+import Hero from "../components/sections/Hero";
+import Categories from "../components/sections/Categories";
+import TrendingGrid from "../components/sections/TrendingGrid";
+import CTABanner from "../components/sections/CTABanner";
+import Icon from "../components/ui/Icon";
 
-import Container from "../components/layout/Container";
-import FilterBar from "../components/listing/filters/FilterBar";
-import ListingGrid from "../components/listing/ListingGrid";
-import ResultHeader from "../components/listing/filters/ResultHeader";
-
-import useListings from "../hooks/useListings";
-import useLocation from "../hooks/useLocation";
-import useDebounce from "../hooks/useDebounce";
-import useFilteredListings from "../hooks/useFilteredListings";
-
+/**
+ * Home Page — Composes Hero, Categories, TrendingGrid, CTABanner.
+ * Matches Stitch "CampusKart - Desktop Home" screen.
+ */
 export default function Home() {
-  const { listings, loading } = useListings();
-
-  const {
-    myLocation,
-    nearbyOnly,
-    radiusKm,
-    locationError,
-    findMyLocation,
-    clearNearbyFilter,
-    setRadiusKm,
-  } = useLocation();
-
-  const [filter, setFilter] = useState("all");
-  const [rawSearch, setRawSearch] = useState("");
-  const [sortBy, setSortBy] = useState("newest");
-
-  const searchTerm = useDebounce(rawSearch);
-
-  const filteredListings = useFilteredListings({
-    listings,
-    filter,
-    searchTerm,
-    nearbyOnly,
-    myLocation,
-    radiusKm,
-    sortBy,
-  });
-
   return (
-    <Container className="py-8">
-      <ResultHeader total={filteredListings.length} />
+    <main>
+      <Hero />
+      <Categories />
+      <TrendingGrid />
+      <CTABanner />
 
-      <FilterBar
-        rawSearch={rawSearch}
-        setRawSearch={setRawSearch}
-        filter={filter}
-        setFilter={setFilter}
-        nearbyOnly={nearbyOnly}
-        radiusKm={radiusKm}
-        findMyLocation={findMyLocation}
-        clearNearbyFilter={clearNearbyFilter}
-        setRadiusKm={setRadiusKm}
-        sortBy={sortBy}
-        setSortBy={setSortBy}
-      />
-
-      {locationError && (
-        <p className="mb-4 text-sm text-red-500">{locationError}</p>
-      )}
-
-      <ListingGrid listings={filteredListings} loading={loading} />
-    </Container>
+      {/* Floating Action Button for Mobile */}
+      <button className="md:hidden fixed bottom-8 right-8 w-16 h-16 bg-secondary-container text-on-secondary-container rounded-full shadow-xl flex items-center justify-center z-50 active:scale-90 transition-transform cursor-pointer">
+        <Icon name="add" size={32} filled />
+      </button>
+    </main>
   );
 }
