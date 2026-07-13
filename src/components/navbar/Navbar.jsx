@@ -1,7 +1,7 @@
-import Logo from "./Logo";
-import NavLinks from "./NavLinks";
-import UserMenu from "./UserMenu";
-import Container from "./Container";
+import Logo from "../layout/Logo";
+import NavLinks from "../layout/NavLinks";
+import UserMenu from "../user/UserMenu";
+import Container from "../layout/Container";
 
 export default function Navbar() {
   return (

@@ -1,9 +1,9 @@
 import { useState } from "react";
 
 import Container from "../components/layout/Container";
-import FilterBar from "../components/listing/FilterBar";
+import FilterBar from "../components/listing/filters/FilterBar";
 import ListingGrid from "../components/listing/ListingGrid";
-import ResultHeader from "../components/listing/ResultHeader";
+import ResultHeader from "../components/listing/filters/ResultHeader";
 
 import useListings from "../hooks/useListings";
 import useLocation from "../hooks/useLocation";

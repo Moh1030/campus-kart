@@ -1,4 +1,4 @@
-import placeholder from "../../assets/images/placeholder.png";
+import placeholder from "../../../assets/images/placeholder.png";
 
 export default function ListingImage({ image, title, sold, children }) {
   return (

@@ -1,12 +1,12 @@
 import { Link } from "react-router-dom";
 
-import Card from "../ui/Card";
+import Card from "../../ui/Card";
 
 import ListingImage from "./ListingImage";
 import ListingInfo from "./ListingInfo";
 import ListingFooter from "./ListingFooter";
 
-import { getTimeAgo } from "../../utils/formatTime";
+import { getTimeAgo } from "../../../utils/formatTime";
 
 export default function ListingCard({ listing }) {
   const {

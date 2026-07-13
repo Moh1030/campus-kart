@@ -4,7 +4,11 @@ export default function useLocation() {
   const [myLocation, setMyLocation] = useState(null);
   const [locationError, setLocationError] = useState("");
 
-  const getMyLocation = () => {
+  const [nearbyOnly, setNearbyOnly] = useState(false);
+
+  const [radiusKm, setRadiusKm] = useState(5);
+
+  const findMyLocation = () => {
     if (!navigator.geolocation) {
       setLocationError("Geolocation is not supported.");
       return;
@@ -17,6 +21,8 @@ export default function useLocation() {
           lng: position.coords.longitude,
         });
 
+        setNearbyOnly(true);
+
         setLocationError("");
       },
       () => {
@@ -25,9 +31,23 @@ export default function useLocation() {
     );
   };
 
+  const clearNearbyFilter = () => {
+    setNearbyOnly(false);
+  };
+
   return {
     myLocation,
+
+    nearbyOnly,
+
+    radiusKm,
+
     locationError,
-    getMyLocation,
+
+    findMyLocation,
+
+    clearNearbyFilter,
+
+    setRadiusKm,
   };
 }

@@ -37,7 +37,7 @@ const reverseGeocode = async (lat, lng) => {
   }
 };
 
-export default function PostItem() {
+export default function CreateListing() {
   const [title, setTitle] = useState("");
   const [price, setPrice] = useState("");
   const [category, setCategory] = useState("books");

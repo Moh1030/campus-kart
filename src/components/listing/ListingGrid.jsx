@@ -1,4 +1,4 @@
-import ListingCard from "./ListingCard";
+import ListingCard from "./card/ListingCard";
 
 import Loader from "../ui/Loader";
 import EmptyState from "../ui/EmptyState";

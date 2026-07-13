@@ -1,5 +1,5 @@
 import { Clock, MapPin } from "lucide-react";
-import { formatDistance } from "../../utils/formatDistance";
+import { formatDistance } from "../../../utils/formatDistance";
 
 export default function ListingFooter({ hostel, time, distance }) {
   return (
